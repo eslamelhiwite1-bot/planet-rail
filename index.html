@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Wardrobe Rail</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>My Wardrobe Rail</h1>
+  <p>Photograph or upload your clothes. Hover to lift, click to flip.</p>
+</header>
+
+<section class="adder">
+  <label class="btn primary">Take photo
+    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+  </label>
+  <label class="btn">Upload photo
+    <input type="file" id="pick" accept="image/*" hidden>
+  </label>
+  <select id="category">
+    <option>T-shirt</option>
+    <option>Hoodie</option>
+    <option>Shirt</option>
+    <option>Pants</option>
+    <option>Jacket</option>
+    <option>Other</option>
+  </select>
+  <input type="text" id="label" placeholder="Name (optional)" maxlength="30">
+  <label class="check"><input type="checkbox" id="cutout" checked> Remove plain background</label>
+</section>
+<p class="hint" id="hint">Pick a photo, then it is added to the rail. Photos stay in this browser only.</p>
+
+<main>
+  <div class="rail-bar"></div>
+  <div class="rail" id="rail"></div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
