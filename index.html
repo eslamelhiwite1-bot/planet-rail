@@ -3,39 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Wardrobe Rail</title>
+<title>Interactive Wardrobe Rail</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>My Wardrobe Rail</h1>
-  <p>Photograph or upload your clothes. Hover to lift, click to flip.</p>
-</header>
+<div class="page">
+  <div class="chips">
+    <span class="chip"><b>PROJECT</b> HTML · CSS · JS</span>
+    <span class="chip live">Hover · click · add yours</span>
+  </div>
+  <h1>My Wardrobe <em>Rail</em></h1>
 
-<section class="adder">
-  <label class="btn primary">Take photo
-    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
-  </label>
-  <label class="btn">Upload photo
-    <input type="file" id="pick" accept="image/*" hidden>
-  </label>
-  <select id="category">
-    <option>T-shirt</option>
-    <option>Hoodie</option>
-    <option>Shirt</option>
-    <option>Pants</option>
-    <option>Jacket</option>
-    <option>Other</option>
-  </select>
-  <input type="text" id="label" placeholder="Name (optional)" maxlength="30">
-  <label class="check"><input type="checkbox" id="cutout" checked> Remove plain background</label>
-</section>
-<p class="hint" id="hint">Pick a photo, then it is added to the rail. Photos stay in this browser only.</p>
+  <section class="stage" id="stage">
+    <div class="rail-wrap">
+      <div class="rail-bar"><i class="bracket l"></i><i class="bracket r"></i></div>
+      <div class="rail" id="rail"></div>
+    </div>
+    <div class="caption"><b id="capName">Hover a piece</b><span id="capSub">Click to open it. Add your own clothes below.</span></div>
 
-<main>
-  <div class="rail-bar"></div>
-  <div class="rail" id="rail"></div>
-</main>
+    <div class="detail" id="detail" aria-hidden="true">
+      <button class="x" id="closeBtn" aria-label="Close">×</button>
+      <div class="dcard">
+        <div class="eyebrow" id="dType"></div>
+        <h2 id="dName"></h2>
+        <p class="dtext" id="dText"></p>
+        <div class="rows">
+          <div><span>Added</span><b id="dDate"></b></div>
+          <div><span>Source</span><b id="dSrc"></b></div>
+        </div>
+        <label class="nlabel">Notes</label>
+        <textarea id="dNote" placeholder="Size, colour, where it is..."></textarea>
+        <div class="dfoot">
+          <button class="pill" id="prevBtn">‹ Prev</button>
+          <button class="pill" id="nextBtn">Next ›</button>
+          <button class="pill danger" id="delBtn">Remove</button>
+        </div>
+      </div>
+      <div class="dview"><div class="hook"></div><img id="dHang" alt="" class="dhang"><img id="dImg" alt=""></div>
+    </div>
+  </section>
+
+  <section class="adder">
+    <label class="btn primary">Take photo
+      <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+    </label>
+    <label class="btn">Upload photo
+      <input type="file" id="pick" accept="image/*" hidden>
+    </label>
+    <select id="category">
+      <option>T-shirt</option><option>Hoodie</option><option>Shirt</option>
+      <option>Pants</option><option>Jacket</option><option>Other</option>
+    </select>
+    <input type="text" id="label" placeholder="Name (optional)" maxlength="30">
+    <button class="btn" id="aiBtn" type="button">AI scan: off</button>
+  </section>
+  <p class="hint" id="hint">Photos stay in this browser only.</p>
+
+  <div class="modal" id="aiModal" aria-hidden="true">
+    <div class="mbox">
+      <h3>AI scan with Gemini</h3>
+      <p>Optional. Gemini cuts the clothing out of your photo and renders a clean product-style picture before it hangs on the rail. It uses your own Google AI Studio key. The key is saved only in this browser and is sent only to Google.</p>
+      <input type="password" id="apiKey" placeholder="Paste your AI Studio API key" autocomplete="off">
+      <div class="mfoot">
+        <button class="btn" id="aiClear">Remove key</button>
+        <button class="btn" id="aiCancel">Close</button>
+        <button class="btn primary" id="aiSave">Save and turn on</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="garments.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
